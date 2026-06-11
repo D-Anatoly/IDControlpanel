@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Dictionaries/">
+    <File Path="DictionaryListBox_Input.xaml" />
+    <File Path="DictionaryListView_ScrollBar.xaml" />
+    <File Path="MainDictionary.xaml" />
+  </Folder>
+  <Project Path="IDCP.csproj" Id="1af394b6-34ba-47f3-b885-df0ac2b77781" />
+</Solution>

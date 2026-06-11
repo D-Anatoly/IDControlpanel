@@ -1,0 +1,89 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Windows.Controls;
+
+namespace IDCP
+{
+	internal class Asyncs
+	{
+
+		static readonly int SEED = int.Parse(Properties.Resources.Seed);
+
+		public static event EventHandler<LogsDecryptedEventArgs> LogsDecrypted;
+
+		public class LogsDecryptedEventArgs : EventArgs
+		{
+			public List<ListBoxItem> lbItems;
+		}
+
+		async public void GetLogsAsync(string[] input)
+		{
+			var usersFile = File.ReadAllLines(Properties.Resources.UsersFilePath);
+			input.Reverse();
+			int counter_max = 50;
+			int counter = 0;
+			List<ListBoxItem> listBoxItems = new List<ListBoxItem>();
+			foreach (string str in input)
+			{
+				counter++;
+				//расшифровка
+				char[] inputChar = str.ToCharArray();
+
+				var len = inputChar.Length;
+				List<string> total = new List<string>();
+				for (int i = 0; i < len; i += 4)
+				{
+					total.Add($"{inputChar[i].ToString() + inputChar[i + 1].ToString() + inputChar[i + 2].ToString() + inputChar[i + 3].ToString()}");
+				}
+
+				string output = string.Concat(total.Select(x => (char)(int.Parse(x) - SEED)));
+
+				//кодировка
+				byte[] bytes = Encoding.GetEncoding(28591).GetBytes(output);
+				output = Encoding.UTF8.GetString(bytes);
+
+				// проверка и запись в базу всех имен пользователей
+				if (output.Contains("авторизовался"))
+				{
+					string name = Regex.Match(output, @"<([^>]*)").Groups[1].ToString() ?? "@default";
+					WriteIfUserNew(Properties.Resources.UsersFilePath, name);
+				}
+
+				if (counter <= counter_max)
+				{
+					listBoxItems.Add(new ListBoxItem() { Content = $"{counter}. {output}" });
+
+				}
+				else { break; }
+			}
+			LogsDecrypted.Invoke(this, new LogsDecryptedEventArgs { lbItems = listBoxItems });
+		}
+
+		private void WriteIfUserNew(string usersFilePath, string name)
+		{
+			List<string> allKnownUsers = File.ReadAllLines(usersFilePath).ToList();
+			if (!allKnownUsers.Contains(name))
+			{
+				File.AppendAllText(usersFilePath, name + "\r\n");
+			}
+		}
+
+		public static string[] GetKnownUsers(ItemCollection items)
+		{
+			List<string> users = new List<string>();
+
+			foreach (ListBoxItem item in items)
+			{
+				var matchParam = Regex.Match(item.Content.ToString(), @"<([^>]*)");
+				users.Add(matchParam.Groups[1].ToString());
+
+			}
+			return users.Distinct().ToArray();
+
+		}
+	}
+}
