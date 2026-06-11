@@ -9,8 +9,5 @@ namespace IDCP
 		private void Minimize_Clicked(object sender, MouseButtonEventArgs e) => this.WindowState = WindowState.Minimized;
 		private void Refresh_Click(object sender, RoutedEventArgs e) => RefreshLog();
 		private void DragZone_LeftButtonPressed(object sender, System.Windows.Input.MouseButtonEventArgs e) => this.DragMove();
-
-
-
 	}
 }

@@ -8,12 +8,12 @@ namespace IDCP
 	{
 		private void Anim_OpenCommandManager()
 		{
+
 			FrameworkElement lg = LogBox as FrameworkElement;
 			DoubleAnimation anim = new DoubleAnimation
 			{
-
 				From = lg.ActualHeight,
-				To = 200,
+				To = 350,
 				Duration = TimeSpan.FromMilliseconds(1000),
 				EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
 			};

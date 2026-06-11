@@ -37,24 +37,17 @@
 					 Grid.ColumnSpan="1"
 					 Tag="Команды"
 					 Background="#FF5C5C5C"
-					 Template="{Binding Mode=OneWay, Source={StaticResource ListBox_wScrollBar_Template}}"
+					 Template="{StaticResource ListBox_wScrollBar_Template}"
 					  />
-			<Border Grid.Column="3"
-					Grid.Row="4"
-					CornerRadius="8"
-					BorderThickness="2"
-					Background="#FF5C5C5C"
-					BorderBrush="Gainsboro">
-			<TextBox 
-					Background="Transparent"
-					Foreground="Gainsboro"
-					VerticalContentAlignment="Center"						 
-					Padding="4"
-					CaretBrush="Gainsboro"
-					FontFamily="Bahnschrift"
-					BorderBrush="Transparent"
-					FontSize="16" />
-			</Border>
+			
+					
+					
+					
+					
+			<TextBox Grid.Column="3"
+					 Grid.Row="4"
+					 Style="{StaticResource Template_InputWindow}" />
+
 		</Grid>
 	</Border>
 </UserControl>
