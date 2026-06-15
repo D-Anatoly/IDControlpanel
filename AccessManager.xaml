@@ -7,47 +7,95 @@
 			 mc:Ignorable="d"
 			 Background="Transparent"
 			 Height="300"
-			 Width="800">
-
-
+			 MinWidth="800">
 	<Border CornerRadius="8"
 			BorderThickness="2"
 			Background="#242424">
 		<Grid>
 			<Grid.ColumnDefinitions>
 				<ColumnDefinition Width="50" />
-				<ColumnDefinition Width="300" />
-				<ColumnDefinition Width="58*" />
-				<ColumnDefinition Width="125*" />
-				<ColumnDefinition Width="222*" />
+				<ColumnDefinition />
+				<ColumnDefinition Width="50" />
+				<ColumnDefinition Width="150" />
+				<ColumnDefinition Width="50" />
+				<ColumnDefinition />
 				<ColumnDefinition Width="50" />
 			</Grid.ColumnDefinitions>
 			<Grid.RowDefinitions>
-				<RowDefinition Height="2*" />
-				<RowDefinition Height="2*" />
+				<RowDefinition Height="50" />
 				<RowDefinition Height="30" />
 				<RowDefinition Height="30" />
 				<RowDefinition Height="30" />
-				<RowDefinition Height="1*" />
+				<RowDefinition Height="30" />
+				<RowDefinition />
+				<RowDefinition Height="50" />
 			</Grid.RowDefinitions>
+			<Label Content="Управление доступом"
+				   HorizontalContentAlignment="Center"
+				   FontSize="16"
+				   Grid.ColumnSpan="7"
+				   Margin="0,0,0,30"
+				   Grid.RowSpan="2" />
 			<ListBox Name="CommandsList"
-				Grid.RowSpan="4"
 					 Grid.Row="1"
+					 Grid.RowSpan="5"
 					 Grid.Column="1"
 					 Grid.ColumnSpan="1"
 					 Tag="Команды"
+					 ItemsSource="{Binding CommandsArray}"
 					 Background="#FF5C5C5C"
-					 Template="{StaticResource ListBox_wScrollBar_Template}"
-					  />
-			
-					
-					
-					
-					
-			<TextBox Grid.Column="3"
+					 Template="{StaticResource ListBox_wScrollBar_Template}" />
+			<ListBox Name="CommandsOnWait"
+					 Grid.Row="1"
+					 Grid.RowSpan="5"
+					 Grid.Column="5"
+					 Tag="Ожидают выполнения"
+					 ItemsSource="{Binding CommandsArray}"
+					 Background="#FF5C5C5C"
+					 Template="{StaticResource ListBox_wScrollBar_Template}" />
+			<Label Grid.Column="3"
+				   Grid.Row="1"
+				   Content="Часов"
+				   VerticalAlignment="Center"
+				   HorizontalAlignment="Center" />
+			<TextBox x:Name="DaysListBox"
+					 TextChanged="DaysListBox_TextChanged"
+					 Grid.Column="3"
 					 Grid.Row="4"
-					 Style="{StaticResource Template_InputWindow}" />
-
+					 Style="{StaticResource Template_InputWindow}"
+					 Text="{Binding DaysToGive}" />
+			<Label Grid.Column="3"
+				   Grid.Row="3"
+				   Content="Дней"
+				   VerticalAlignment="Center"
+				   HorizontalAlignment="Center" />
+			<TextBox x:Name="HoursListBox"
+					 Grid.Column="3"
+					 TextChanged="HoursListBox_TextChanged"
+					 Grid.Row="2"
+					 Text="{Binding HoursToGive}"
+					 Style="{StaticResource Template_InputWindow}"
+					 Margin="0,0,0,30"
+					 Grid.RowSpan="2" />
+			<Button Grid.Column="3"
+					Grid.Row="5"
+					VerticalAlignment="Bottom"
+					Height="30"
+					Content="Отправить"
+					Click="Confirm_AccessManage_Click"
+					Template="{StaticResource DefaultButton}" />
+			<CheckBox Name="CheckBoxIsReturnAccess"
+					  Click="CheckBoxIsReturnAccess_Click"
+				Grid.Column="3"
+					  Grid.Row="5"
+					  Content="Забрать доступ"
+					  HorizontalAlignment="Center"
+					  VerticalAlignment="Bottom"
+					  Margin="0, 0, 0,30"
+					  Height="20"
+					  FontFamily="Bahnschrift"
+					  Foreground="Gainsboro"
+					  FontSize="16" />
 		</Grid>
 	</Border>
 </UserControl>
