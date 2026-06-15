@@ -8,12 +8,11 @@
 		Title="MainWindow"
 		Height="Auto"
 		Width="Auto"
+		WindowState="Maximized"
 		WindowStyle="None"
 		AllowsTransparency="True"
 		Background="Transparent"
-		MaxHeight="750"
-		MinHeight="750"
-		MinWidth="1200">
+		>
 	<Window.DataContext>
 		<local:MainViewModel />
 	</Window.DataContext>
@@ -21,8 +20,8 @@
 		<Grid.RowDefinitions>
 			<RowDefinition Height="50" />
 			<RowDefinition Height="20" />
-			<RowDefinition Name="MainRow" />
-			<RowDefinition Height="200" />
+			<RowDefinition Name="MainRow1" />
+			<RowDefinition Name="MainRow200" Height="200" />
 			<RowDefinition Height="20" />
 		</Grid.RowDefinitions>
 		<Grid.ColumnDefinitions>
@@ -51,7 +50,6 @@
 				 Foreground="Gainsboro"
 				 FontSize="14"
 				 VerticalAlignment="Bottom"
-				 
 				 SnapsToDevicePixels="True"
 				 Padding="10"
 				 SelectionMode="Extended"
@@ -77,6 +75,7 @@
 		<Button Grid.Column="2"
 				Grid.Row="2"
 				Height="35"
+				Content="Запроcить данные"
 				Template="{StaticResource DefaultButton}"
 				VerticalAlignment="Top"
 				Margin="10,120,10,0" />
@@ -117,6 +116,7 @@
 		<Border Name="AccessManagerHolder"
 				Grid.Column="3"
 				Grid.Row="2"
+				Visibility="Hidden"
 				Height="300"
 				VerticalAlignment="Top"
 				CornerRadius="8"

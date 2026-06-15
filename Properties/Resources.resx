@@ -126,7 +126,15 @@
     <comment>Сид для шифровки файлов</comment>
   </data>
   <data name="UsersFilePath" xml:space="preserve">
-    <value>Z:\Ремарк\Revit\00_BIM\07_Скрипты\C#\IronDome\IDCP - Iron Dome Control Panel\users.txt</value>
+    <value>Z:\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\users.txt</value>
     <comment>Файл с именами известных пользователей</comment>
+  </data>
+  <data name="AllKnownCommands" xml:space="preserve">
+    <value>Z:\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\CommandsList.txt</value>
+    <comment>Файл с возможными командами</comment>
+  </data>
+  <data name="CommandsToPublish" xml:space="preserve">
+    <value>Z:\Ремарк\Проекты\Экспертиза БИМ\commands.txt</value>
+    <comment>Файл с командами, получаемыми пользователями Iron Dome</comment>
   </data>
 </root>

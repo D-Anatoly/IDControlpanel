@@ -24,27 +24,14 @@ namespace IDCP
 		{
 			var usersFile = File.ReadAllLines(Properties.Resources.UsersFilePath);
 			input.Reverse();
-			int counter_max = 50;
+			int counter_max = 999;
 			int counter = 0;
 			List<ListBoxItem> listBoxItems = new List<ListBoxItem>();
 			foreach (string str in input)
 			{
 				counter++;
 				//расшифровка
-				char[] inputChar = str.ToCharArray();
-
-				var len = inputChar.Length;
-				List<string> total = new List<string>();
-				for (int i = 0; i < len; i += 4)
-				{
-					total.Add($"{inputChar[i].ToString() + inputChar[i + 1].ToString() + inputChar[i + 2].ToString() + inputChar[i + 3].ToString()}");
-				}
-
-				string output = string.Concat(total.Select(x => (char)(int.Parse(x) - SEED)));
-
-				//кодировка
-				byte[] bytes = Encoding.GetEncoding(28591).GetBytes(output);
-				output = Encoding.UTF8.GetString(bytes);
+				string output = Decrypt(str);
 
 				// проверка и запись в базу всех имен пользователей
 				if (output.Contains("авторизовался"))
@@ -84,6 +71,39 @@ namespace IDCP
 			}
 			return users.Distinct().ToArray();
 
+		}
+
+
+		public static string Decrypt(string str)
+		{
+			char[] inputChar = str.ToCharArray();
+
+			var len = inputChar.Length;
+			List<string> total = new List<string>();
+			for (int i = 0; i < len; i += 4)
+			{
+				total.Add($"{inputChar[i].ToString() + inputChar[i + 1].ToString() + inputChar[i + 2].ToString() + inputChar[i + 3].ToString()}");
+			}
+
+			string output = string.Concat(total.Select(x => (char)(int.Parse(x) - SEED)));
+
+
+			byte[] bytes = Encoding.GetEncoding(28591).GetBytes(output);
+			output = Encoding.UTF8.GetString(bytes);
+			return output;
+		}
+
+		public static string Crypt(string str)
+		{
+			byte[] bytes = Encoding.UTF8.GetBytes(str);
+			List<int> _output = new List<int>();
+			foreach (byte b in bytes)
+			{
+				_output.Add(b + SEED);
+			}
+			string output = string.Join("", _output);
+			output = output + "\r\n";
+			return output;
 		}
 	}
 }

@@ -28,7 +28,7 @@ namespace IDCP
 		}
 		static List<ListBoxItem> lbEmpty = new List<ListBoxItem>();
 
-		// Обновляет окно с логами
+
 		private async void OnLogsDecrypted(object sender, LogsDecryptedEventArgs args)
 		{
 			LogBox.ItemsSource = lbEmpty;
@@ -37,7 +37,7 @@ namespace IDCP
 
 		static List<System.Windows.Controls.ItemCollection> LogBoxRaw;
 
-		// запускает обновление лога
+
 		public async void RefreshLog()
 		{
 			Encoding encoding = Encoding.GetEncoding(1251);
@@ -47,13 +47,17 @@ namespace IDCP
 			(new Asyncs()).GetLogsAsync(input);
 
 			KnownUsersListBox.ItemsSource = File.ReadAllLines(Properties.Resources.UsersFilePath).ToList().OrderBy(_ => _);
+
+			AccessManager accessManager = (AccessManager)AccessManagerHolder.Child;
+			accessManager.RefreshCommandsOnWait();
 		}
-
-
 
 		private void Manage_Click(object sender, RoutedEventArgs e)
 		{
-			Anim_OpenCommandManager();
+			if (AccessManagerHolder.Visibility == Visibility.Hidden)
+				Anim_OpenCommandManager();
+			else
+				Anim_CloseCommandManager();
 		}
 	}
 }
