@@ -61,9 +61,16 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="RequestManager.xaml.cs">
+      <DependentUpon>RequestManager.xaml</DependentUpon>
+    </Compile>
     <Compile Include="AccessManager.xaml.cs">
       <DependentUpon>AccessManager.xaml</DependentUpon>
     </Compile>
+    <Page Include="RequestManager.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="Dictionaries\DictionaryListBox_Input.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
