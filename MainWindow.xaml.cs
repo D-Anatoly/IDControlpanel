@@ -19,8 +19,6 @@ namespace IDCP
 		public MainWindow()
 		{
 			InitializeComponent();
-			AccessManager accessManager = new AccessManager();
-			AccessManagerHolder.Child = accessManager;
 
 
 			Asyncs.LogsDecrypted += OnLogsDecrypted;
@@ -35,29 +33,40 @@ namespace IDCP
 			LogBox.ItemsSource = args.lbItems;
 		}
 
-		static List<System.Windows.Controls.ItemCollection> LogBoxRaw;
-
-
 		public async void RefreshLog()
 		{
 			Encoding encoding = Encoding.GetEncoding(1251);
-			string[] input = File.ReadAllLines(Properties.Resources.LogsPath, encoding);
+			string[] input = File.ReadAllLines(Properties.Resources.Main_LogsPath, encoding);
 
 
 			(new Asyncs()).GetLogsAsync(input);
 
-			KnownUsersListBox.ItemsSource = File.ReadAllLines(Properties.Resources.UsersFilePath).ToList().OrderBy(_ => _);
-
-			AccessManager accessManager = (AccessManager)AccessManagerHolder.Child;
-			accessManager.RefreshCommandsOnWait();
+			KnownUsersListBox.ItemsSource = File.ReadAllLines(Properties.Resources.Main_Usernames).ToList().OrderBy(_ => _);
 		}
 
-		private void Manage_Click(object sender, RoutedEventArgs e)
+		private void Manage_Click(object sender, RoutedEventArgs e) => ManageControlVisibility<AccessManager>();
+		private void Requests_Click(object sender, RoutedEventArgs e) => ManageControlVisibility<RequestsManager>();
+		private void ManageControlVisibility<T>() where T : UserControl, new()
 		{
-			if (AccessManagerHolder.Visibility == Visibility.Hidden)
-				Anim_OpenCommandManager();
+			if (MainHolder.Visibility == Visibility.Hidden)
+			{
+				T usercontrol = new T();
+				MainHolder.Child = usercontrol;
+
+				Animation_ShowUserControl();
+			}
 			else
-				Anim_CloseCommandManager();
+			{
+				if (MainHolder.Child is T)
+				{
+					Animation_HideUserControl();
+				}
+				else
+				{
+					T requestsManager = new T();
+					MainHolder.Child = requestsManager;
+				}
+			}
 		}
 	}
 }

@@ -61,29 +61,56 @@ namespace IDCP.Properties {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Z:\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\CommandsList.txt.
+        ///   Ищет локализованную строку, похожую на \\liderspb.local\Ремарк\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\CommandsList.txt.
         /// </summary>
-        public static string AllKnownCommands {
+        public static string CmdAccess_AllKnownCommands {
             get {
-                return ResourceManager.GetString("AllKnownCommands", resourceCulture);
+                return ResourceManager.GetString("CmdAccess_AllKnownCommands", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Z:\Ремарк\Проекты\Экспертиза БИМ\commands.txt.
+        ///   Ищет локализованную строку, похожую на \\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\commands.txt.
         /// </summary>
-        public static string CommandsToPublish {
+        public static string CmdAccess_CommandsToPublish {
             get {
-                return ResourceManager.GetString("CommandsToPublish", resourceCulture);
+                return ResourceManager.GetString("CmdAccess_CommandsToPublish", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на Z:\Ремарк\Проекты\Экспертиза БИМ\logs.txt.
+        ///   Ищет локализованную строку, похожую на \\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\logs.txt.
         /// </summary>
-        public static string LogsPath {
+        public static string Main_LogsPath {
             get {
-                return ResourceManager.GetString("LogsPath", resourceCulture);
+                return ResourceManager.GetString("Main_LogsPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на \\liderspb.local\Ремарк\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\users.txt.
+        /// </summary>
+        public static string Main_Usernames {
+            get {
+                return ResourceManager.GetString("Main_Usernames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на \\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\requests.txt.
+        /// </summary>
+        public static string Requests_PendingPath {
+            get {
+                return ResourceManager.GetString("Requests_PendingPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на \\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\Responses\.
+        /// </summary>
+        public static string Requests_ResponsePath {
+            get {
+                return ResourceManager.GetString("Requests_ResponsePath", resourceCulture);
             }
         }
         
@@ -93,15 +120,6 @@ namespace IDCP.Properties {
         public static string Seed {
             get {
                 return ResourceManager.GetString("Seed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Ищет локализованную строку, похожую на Z:\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\users.txt.
-        /// </summary>
-        public static string UsersFilePath {
-            get {
-                return ResourceManager.GetString("UsersFilePath", resourceCulture);
             }
         }
     }

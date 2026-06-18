@@ -22,7 +22,7 @@ namespace IDCP
 
 		async public void GetLogsAsync(string[] input)
 		{
-			var usersFile = File.ReadAllLines(Properties.Resources.UsersFilePath);
+			var usersFile = File.ReadAllLines(Properties.Resources.Main_Usernames);
 			input.Reverse();
 			int counter_max = 999;
 			int counter = 0;
@@ -37,7 +37,7 @@ namespace IDCP
 				if (output.Contains("авторизовался"))
 				{
 					string name = Regex.Match(output, @"<([^>]*)").Groups[1].ToString() ?? "@default";
-					WriteIfUserNew(Properties.Resources.UsersFilePath, name);
+					WriteIfUserNew(Properties.Resources.Main_Usernames, name);
 				}
 
 				if (counter <= counter_max)
@@ -50,12 +50,12 @@ namespace IDCP
 			LogsDecrypted.Invoke(this, new LogsDecryptedEventArgs { lbItems = listBoxItems });
 		}
 
-		private void WriteIfUserNew(string usersFilePath, string name)
+		private void WriteIfUserNew(string Main_Usernames, string name)
 		{
-			List<string> allKnownUsers = File.ReadAllLines(usersFilePath).ToList();
+			List<string> allKnownUsers = File.ReadAllLines(Main_Usernames).ToList();
 			if (!allKnownUsers.Contains(name))
 			{
-				File.AppendAllText(usersFilePath, name + "\r\n");
+				File.AppendAllText(Main_Usernames, name + "\r\n");
 			}
 		}
 

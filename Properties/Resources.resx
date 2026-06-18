@@ -117,24 +117,32 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="LogsPath" xml:space="preserve">
-    <value>Z:\Ремарк\Проекты\Экспертиза БИМ\logs.txt</value>
-    <comment>Файл лога действий ID</comment>
-  </data>
   <data name="Seed" xml:space="preserve">
     <value>1563</value>
     <comment>Сид для шифровки файлов</comment>
   </data>
-  <data name="UsersFilePath" xml:space="preserve">
-    <value>Z:\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\users.txt</value>
-    <comment>Файл с именами известных пользователей</comment>
+  <data name="Requests_PendingPath" xml:space="preserve">
+    <value>\\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\requests.txt</value>
+    <comment>Папка с отчетами пользователей на запросы</comment>
   </data>
-  <data name="AllKnownCommands" xml:space="preserve">
-    <value>Z:\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\CommandsList.txt</value>
+  <data name="CmdAccess_CommandsToPublish" xml:space="preserve">
+    <value>\\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\commands.txt</value>
+    <comment>Файл с командами, получаемыми пользователями Iron Dome</comment>
+  </data>
+  <data name="CmdAccess_AllKnownCommands" xml:space="preserve">
+    <value>\\liderspb.local\Ремарк\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\CommandsList.txt</value>
     <comment>Файл с возможными командами</comment>
   </data>
-  <data name="CommandsToPublish" xml:space="preserve">
-    <value>Z:\Ремарк\Проекты\Экспертиза БИМ\commands.txt</value>
-    <comment>Файл с командами, получаемыми пользователями Iron Dome</comment>
+  <data name="Main_Usernames" xml:space="preserve">
+    <value>\\liderspb.local\Ремарк\Ремарк\Revit\01_BIM_Work\07_Скрипты\C#\IronDome - ограничение доступа к командам\ID Control Panel\users.txt</value>
+    <comment>Файл с именами известных пользователей</comment>
+  </data>
+  <data name="Main_LogsPath" xml:space="preserve">
+    <value>\\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\logs.txt</value>
+    <comment>Файл лога действий ID</comment>
+  </data>
+  <data name="Requests_ResponsePath" xml:space="preserve">
+    <value>\\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\Responses\</value>
+    <comment>Файл с запросами, ожидающими выполнения</comment>
   </data>
 </root>

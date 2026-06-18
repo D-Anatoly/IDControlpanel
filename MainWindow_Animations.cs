@@ -6,7 +6,7 @@ namespace IDCP
 {
 	public partial class MainWindow : Window
 	{
-		private async void Anim_OpenCommandManager()
+		private async void Animation_ShowUserControl()
 		{
 
 			FrameworkElement lg = LogBox as FrameworkElement;
@@ -14,7 +14,7 @@ namespace IDCP
 			{
 				From = lg.ActualHeight,
 				To = 650,
-				Duration = TimeSpan.FromMilliseconds(1000),
+				Duration = TimeSpan.FromMilliseconds(500),
 				EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
 			};
 			anim.Completed += Anim_OpenCommandManager_Completed;
@@ -22,24 +22,21 @@ namespace IDCP
 
 
 		}
-		private void Anim_OpenCommandManager_Completed(object sender, EventArgs e)
-		{
-			AccessManagerHolder.Visibility = Visibility.Visible;
-		}
+		private void Anim_OpenCommandManager_Completed(object sender, EventArgs e) => MainHolder.Visibility = Visibility.Visible;
 
-		private async void Anim_CloseCommandManager()
-		{
 
+		private async void Animation_HideUserControl()
+		{
 			FrameworkElement lg = LogBox as FrameworkElement;
 			DoubleAnimation anim = new DoubleAnimation
 			{
 				From = lg.ActualHeight,
 				To = MainRow1.ActualHeight + MainRow200.ActualHeight,
-				Duration = TimeSpan.FromMilliseconds(1000),
+				Duration = TimeSpan.FromMilliseconds(500),
 				EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
 			};
 
-			AccessManagerHolder.Visibility = Visibility.Hidden;
+			MainHolder.Visibility = Visibility.Hidden;
 			LogBox.BeginAnimation(FrameworkElement.HeightProperty, anim);
 		}
 

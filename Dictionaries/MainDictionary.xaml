@@ -27,7 +27,8 @@
 						<Grid Background="{TemplateBinding Background}"
 							  HorizontalAlignment="Stretch"
 							  VerticalAlignment="Stretch">
-							<TextBlock  Foreground="{TemplateBinding Foreground}">
+							<TextBlock  Foreground="{TemplateBinding Foreground}"
+										>
 								<ContentPresenter /></TextBlock>
 						</Grid>
 					</ControlTemplate>
@@ -98,7 +99,7 @@
 		<Setter Property="HorizontalAlignment"
 				Value="Stretch" />
 		<Style.Resources>
-			<Style TargetType="Label">
+			<Style TargetType="TextBlock">
 				<Setter Property="FontFamily"
 						Value="Bahnschrift Semibold" />
 				<Setter Property="FontSize"
@@ -109,6 +110,7 @@
 						Value="Center" />
 				<Setter Property="VerticalAlignment"
 						Value="Center" />
+				
 				<Setter Property="IsHitTestVisible"
 						Value="False" />
 			</Style>
@@ -122,8 +124,7 @@
 				Background="#FF5C5C5C">
 			<ContentControl x:Name="ButtonName"
 							Margin="0"
-							HorizontalAlignment="Center"
-							
+							HorizontalAlignment="Center"							
 							VerticalAlignment="Center"
 							Content="{TemplateBinding Content}"
 							Foreground="Gainsboro"

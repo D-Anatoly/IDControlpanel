@@ -78,7 +78,8 @@
 				Content="Запроcить данные"
 				Template="{StaticResource DefaultButton}"
 				VerticalAlignment="Top"
-				Margin="10,120,10,0" />
+				Margin="10,120,10,0" 
+				Click="Requests_Click"/>
 		<ListBox x:Name="KnownUsersListBox"
 				 Tag="Пользователи"
 				 Grid.Row="2"
@@ -113,7 +114,7 @@
 					 Points="6.29,13, 17.71,13, 17.71,11, 6.29,11"
 					 Margin="0.45" />
 		</Border>
-		<Border Name="AccessManagerHolder"
+		<Border Name="MainHolder"
 				Grid.Column="3"
 				Grid.Row="2"
 				Visibility="Hidden"

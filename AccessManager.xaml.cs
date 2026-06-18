@@ -16,7 +16,7 @@ namespace IDCP
 		{
 			InitializeComponent();
 
-			CommandsList.ItemsSource = File.ReadAllLines(Properties.Resources.AllKnownCommands);
+			CommandsList.ItemsSource = File.ReadAllLines(Properties.Resources.CmdAccess_AllKnownCommands);
 			RefreshCommandsOnWait();
 		}
 
@@ -60,12 +60,12 @@ namespace IDCP
 		{
 			string guid = Guid.NewGuid().ToString();
 			string message = Asyncs.Crypt($"{guid} <{username}> {commandname} {hours}");
-			File.AppendAllText(Properties.Resources.CommandsToPublish, message);
+			File.AppendAllText(Properties.Resources.CmdAccess_CommandsToPublish, message);
 		}
 
 		public void RefreshCommandsOnWait()
 		{
-			string[] allCryptedLines = File.ReadAllLines(Properties.Resources.CommandsToPublish);
+			string[] allCryptedLines = File.ReadAllLines(Properties.Resources.CmdAccess_CommandsToPublish);
 			List<string> allDecryptedLines = new List<string>();
 			foreach (string _ in allCryptedLines)
 			{
