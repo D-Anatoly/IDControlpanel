@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 namespace IDCP
@@ -43,6 +44,12 @@ namespace IDCP
 			RequestsOutputList.ItemsSource = pendings;
 		}
 
+		// для сортировки отчетов, они приходят не по порядку
+		private class ResponseTag()
+		{
+			public string Path { get; set; }
+			public string DateTimeForSort { get; set; }
+		}
 		private void RefreshResponseList()
 		{
 			RequestsOutputList.Tag = "Просмотр отчетов";
@@ -55,17 +62,22 @@ namespace IDCP
 			{
 				string[] raw = _.Replace(Properties.Resources.Requests_ResponsePath, " ").Split(' ');
 
+				string hoursAddZero = raw[4].Count() == 1 ? $"0{raw[4]}" : raw[4];
+				string dateTimeToSortFormula = $"{raw[3]}{raw[2]}{raw[1]}{hoursAddZero}{raw[5]}{raw[6]}";
 
 				ListBoxItem lbi = new ListBoxItem
 				{
-					Content = $"Отчет {raw[8]} пользователя {raw[7]} от {raw[1]}.{raw[2]}.{raw[3]} {raw[4]}:{raw[5]}:{raw[6]}",
-					Tag = _
+					Content = $"Отчет <{raw[8]}> пользователя <{raw[7]}> от {raw[1]}.{raw[2]}.{raw[3]} {raw[4]}:{raw[5]}:{raw[6]}",
+					Tag = new ResponseTag { Path = _, DateTimeForSort = dateTimeToSortFormula }
 				};
 				responses.Add(lbi);
 			}
-			responses.Reverse();
-			RequestsOutputList.ItemsSource = responses;
 
+
+			responses = responses.OrderBy(_ => (_.Tag as ResponseTag).DateTimeForSort).Reverse().ToList();
+
+
+			RequestsOutputList.ItemsSource = responses;
 		}
 
 
@@ -143,11 +155,13 @@ namespace IDCP
 			{
 				if (RequestsOutputList.Tag.ToString() == "Просмотр отчетов")
 				{
-					var item = (ListBoxItem)RequestsOutputList.SelectedItem;
+					ListBoxItem item = (ListBoxItem)RequestsOutputList.SelectedItem;
+					ResponseTag responseTag = item.Tag as ResponseTag;
+					string path = responseTag.Path;
 
-					if (File.Exists(item.Tag.ToString()))
+					if (File.Exists(path))
 					{
-						string[] content = File.ReadAllLines(item.Tag.ToString());
+						string[] content = File.ReadAllLines(path);
 
 						string f = Asyncs.Decrypt(content[0]);
 						MessageBox.Show(f);

@@ -122,5 +122,14 @@ namespace IDCP.Properties {
                 return ResourceManager.GetString("Seed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на \\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\Transactions.
+        /// </summary>
+        public static string Transactions_FilePath {
+            get {
+                return ResourceManager.GetString("Transactions_FilePath", resourceCulture);
+            }
+        }
     }
 }

@@ -23,12 +23,22 @@ namespace IDCP
 		async public void GetLogsAsync(string[] input)
 		{
 			var usersFile = File.ReadAllLines(Properties.Resources.Main_Usernames);
+
 			input.Reverse();
 			int counter_max = 999;
 			int counter = 0;
 			List<ListBoxItem> listBoxItems = new List<ListBoxItem>();
+
+			// фикс повторящихся строк
+			string _previousStr = null;
 			foreach (string str in input)
 			{
+				if (_previousStr is not null)
+				{
+					if (str == _previousStr) { continue; }
+				}
+				_previousStr = str;
+
 				counter++;
 				//расшифровка
 				string output = Decrypt(str);

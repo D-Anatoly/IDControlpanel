@@ -145,4 +145,8 @@
     <value>\\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\Responses\</value>
     <comment>Файл с запросами, ожидающими выполнения</comment>
   </data>
+  <data name="Transactions_FilePath" xml:space="preserve">
+    <value>\\liderspb.local\Ремарк\Ремарк\Проекты\Экспертиза БИМ\Transactions</value>
+    <comment>Папка с отчетами Transactions</comment>
+  </data>
 </root>
