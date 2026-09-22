@@ -24,12 +24,14 @@
 			<Setter Property="Template">
 				<Setter.Value>
 					<ControlTemplate TargetType="{x:Type ListBoxItem}">
-						<Grid Background="{TemplateBinding Background}"
+						<Grid
+							Background="{TemplateBinding Background}"
 							  HorizontalAlignment="Stretch"
 							  VerticalAlignment="Stretch">
-							<TextBlock  Foreground="{TemplateBinding Foreground}"
-										>
-								<ContentPresenter /></TextBlock>
+							<TextBlock FontSize="14" Foreground="{TemplateBinding Foreground}">
+								
+								<ContentPresenter  Margin="5,2.5,0,0" />
+							</TextBlock>
 						</Grid>
 					</ControlTemplate>
 				</Setter.Value>
@@ -43,13 +45,38 @@
 				<Setter Property="Background"
 						Value="{x:Null}" />
 			</Trigger>
-			<Trigger Property="IsSelected"
+			<Trigger Property="IsSelected"					 
 					 Value="True">
 				<Setter Property="Foreground"
-						Value="#242424" />
-				<Setter Property="Background"
-						Value="DarkSeaGreen" />
+						Value="Gainsboro" />
+				<Setter Property="Background"						
+						Value="#3B5E3B" />
+				<Setter Property="Margin"
+						Value="10,0,0,0" />
 			</Trigger>
+			<Trigger Property="IsMouseOver"
+					 Value="True">
+				<Setter Property="Foreground"						
+						Value="Gainsboro" />
+				<Setter Property="Background"
+						Value="#333333" />
+
+				<Setter Property="Margin"						
+						Value="10,0,0,0" />
+
+			</Trigger>
+			<MultiTrigger>
+				<MultiTrigger.Conditions>
+					<Condition Property="IsSelected"
+							   Value="true" />
+					<Condition Property="IsMouseOver"
+							   Value="true" />
+				</MultiTrigger.Conditions>
+				<Setter Property="Background"
+						Value="#3B5E3B" />
+				<Setter Property="Margin"
+						Value="10,0,0,0" />
+			</MultiTrigger>
 		</Style.Triggers>
 	</Style>
 	<!--отключение выделения выбора-->

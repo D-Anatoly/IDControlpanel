@@ -131,10 +131,10 @@
 							   HorizontalAlignment="Center"
 							   Foreground="Gainsboro"
 							   Margin="5,2,5,8" />
-					<ScrollViewer Grid.Row="1"
+					<ScrollViewer Grid.Row="1"								  
 								  Focusable="false"
 								  Style="{StaticResource CustomScrollViewerStyle}">
-						<ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+						<ItemsPresenter  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
 					</ScrollViewer>
 				</Grid>
 			</Border>

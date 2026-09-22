@@ -66,5 +66,32 @@ namespace IDCP
 				}
 			}
 		}
+
+		bool _isTransactionManagerOpened { get; set; } = false;
+		public bool isTransactionManagerOpened
+		{
+			get => _isTransactionManagerOpened; set
+			{
+				if (_isTransactionManagerOpened)
+				{
+					TransactionLogBorder.Visibility = Visibility.Hidden;
+					TransactionLogBorder.Child = null;
+					_isTransactionManagerOpened = false;
+				}
+				else
+				{
+					Animation_HideUserControl();
+					TransactionsLogManager tlm = new();
+					TransactionLogBorder.Visibility = Visibility.Visible;
+					TransactionLogBorder.Child = tlm;
+					_isTransactionManagerOpened = true;
+
+				}
+			}
+		}
+		private void TransactionLog_Click(object sender, RoutedEventArgs e)
+		{
+			isTransactionManagerOpened = isTransactionManagerOpened == true ? true : false;
+		}
 	}
 }

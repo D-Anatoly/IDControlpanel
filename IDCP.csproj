@@ -61,12 +61,21 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="EventsFilter.cs" />
     <Compile Include="RequestManager.xaml.cs">
       <DependentUpon>RequestManager.xaml</DependentUpon>
     </Compile>
     <Compile Include="AccessManager.xaml.cs">
       <DependentUpon>AccessManager.xaml</DependentUpon>
     </Compile>
+    <Compile Include="TransactionsLogManager.xaml.cs">
+      <DependentUpon>TransactionsLogManager.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TransactionsLogVM.cs" />
+    <Page Include="Dictionaries\DictionaryListView_ScrollBar.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
     <Page Include="RequestManager.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -75,7 +84,7 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
-    <Page Include="Dictionaries\DictionaryListView_ScrollBar.xaml">
+    <Page Include="Dictionaries\DictionaryListBox_ScrollBar.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </Page>
@@ -100,6 +109,10 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="AccessManager.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TransactionsLogManager.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

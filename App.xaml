@@ -8,8 +8,9 @@
 			<ResourceDictionary.MergedDictionaries>
 				
 				<ResourceDictionary Source="/Dictionaries/MainDictionary.xaml" />
-				<ResourceDictionary Source="/Dictionaries/DictionaryListView_ScrollBar.xaml"/>
+				<ResourceDictionary Source="/Dictionaries/DictionaryListBox_ScrollBar.xaml"/>
 				<ResourceDictionary Source="/Dictionaries/DictionaryListBox_Input.xaml" />
+				<ResourceDictionary Source="/Dictionaries/DictionaryListView_ScrollBar.xaml" />
 			</ResourceDictionary.MergedDictionaries>
 		</ResourceDictionary>
 	</Application.Resources>	

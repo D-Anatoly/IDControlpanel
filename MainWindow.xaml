@@ -9,14 +9,16 @@
 		Height="Auto"
 		Width="Auto"
 		WindowState="Maximized"
-		WindowStyle="None"
+		WindowStyle="None"		
 		AllowsTransparency="True"
 		Background="Transparent"
 		>
 	<Window.DataContext>
 		<local:MainViewModel />
+		
 	</Window.DataContext>
-	<Grid Background="#E5212121">
+	<Grid x:Name="MainGrid"
+		  Background="#E5212121">
 		<Grid.RowDefinitions>
 			<RowDefinition Height="50" />
 			<RowDefinition Height="20" />
@@ -40,6 +42,25 @@
 				   VerticalAlignment="Center"
 				   IsHitTestVisible="False" />
 		</Border>
+		<ListView Grid.Row="3"  Grid.Column="2" 
+				  Template="{StaticResource ListView_wScrollBar_Template}" Tag="Фильтр событий" 
+				  Margin="10,0"
+				  ItemContainerStyle="{StaticResource ModernListViewItemStyle}"
+				  ItemsSource="{Binding EventsFilterRouted}">
+			<ListView.View>
+				<GridView>
+					<GridView.Columns>
+						<GridViewColumn DisplayMemberBinding="{Binding Title}"/>
+						<GridViewColumn 
+										DisplayMemberBinding="{Binding IsShown}"
+										Width="Auto">
+							<CheckBox />
+						</GridViewColumn>
+					</GridView.Columns>
+				</GridView>
+			</ListView.View>
+			
+		</ListView>
 		<ListBox x:Name="LogBox"
 				 BorderBrush="Transparent"
 				 Grid.Column="3"
@@ -55,7 +76,14 @@
 				 SelectionMode="Extended"
 				 Template="{StaticResource ListBox_wScrollBar_Template}"
 				 ></ListBox>
-		<ItemsPresenter />
+		<Border x:Name="TransactionLogBorder"
+				Grid.Column="3"
+				Grid.Row="2"
+				Grid.RowSpan="2"
+				
+				Visibility="Hidden">
+			
+		</Border>
 		<Button Grid.Column="2"
 				Grid.Row="2"
 				Height="35"
@@ -80,6 +108,14 @@
 				VerticalAlignment="Top"
 				Margin="10,120,10,0" 
 				Click="Requests_Click"/>
+		<Button Grid.Column="2"
+				Grid.Row="2"
+				Height="35"
+				Content="Лог транзакций"
+				Template="{StaticResource DefaultButton}"
+				VerticalAlignment="Top"
+				Margin="10,160,10,0"
+				Click="TransactionLog_Click" />
 		<ListBox x:Name="KnownUsersListBox"
 				 Tag="Пользователи"
 				 Grid.Row="2"
