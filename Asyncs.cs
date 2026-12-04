@@ -115,9 +115,41 @@ namespace IDCP
 					if (str == _previousStr) { continue; }
 				}
 				_previousStr = str;
-
+				List<string> total = new List<string>();
 				//расшифровка
 				string output = Decrypt(str);
+
+				}
+
+				string output = string.Concat(total.Select(x => (char)(int.Parse(x) - SEED)));
+				List<string> total = new List<string>();
+				//кодировка
+				byte[] bytes = Encoding.GetEncoding(28591).GetBytes(output);
+				output = Encoding.UTF8.GetString(bytes);
+
+				}
+
+				string output = string.Concat(total.Select(x => (char)(int.Parse(x) - SEED)));
+				List<string> total = new List<string>();
+				//кодировка
+				byte[] bytes = Encoding.GetEncoding(28591).GetBytes(output);
+				output = Encoding.UTF8.GetString(bytes);
+
+				}
+
+				string output = string.Concat(total.Select(x => (char)(int.Parse(x) - SEED)));
+				List<string> total = new List<string>();
+				//кодировка
+				byte[] bytes = Encoding.GetEncoding(28591).GetBytes(output);
+				output = Encoding.UTF8.GetString(bytes);
+
+				}
+
+				string output = string.Concat(total.Select(x => (char)(int.Parse(x) - SEED)));
+
+				//кодировка
+				byte[] bytes = Encoding.GetEncoding(28591).GetBytes(output);
+				output = Encoding.UTF8.GetString(bytes);
 
 				// проверка и запись в базу всех имен пользователей
 				if (output.Contains("авторизовался"))
