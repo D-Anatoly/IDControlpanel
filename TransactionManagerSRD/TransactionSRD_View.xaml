@@ -1,0 +1,151 @@
+﻿<UserControl x:Class="IDCP.TransactionManagerSRD.TransactionSRD_View"
+			 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:local="clr-namespace:IDCP.TransactionManagerSRD"
+			 xmlns:conv="clr-namespace:IDCP.Converters"
+			 mc:Ignorable="d"
+			 d:DesignHeight="450"
+			 d:DesignWidth="800">
+	<UserControl.DataContext>
+		<local:TransactionSRD_VM />
+	</UserControl.DataContext>
+	<UserControl.Resources>
+		<conv:BoolToVisibilityConverterBackward x:Key="BoolToVisConverterBack" />
+	</UserControl.Resources>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition />
+			<RowDefinition Height="{Binding DetailsRowHeightPxl}" />
+		</Grid.RowDefinitions>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition  MaxWidth="270" />
+			<ColumnDefinition Width="4*" />
+		</Grid.ColumnDefinitions>
+		<Border Grid.Row="1"
+				Grid.Column="1">
+			<ContentControl Content="{Binding DetailsBorderContent, UpdateSourceTrigger=PropertyChanged}"
+							Visibility="{Binding IsDetailBorderVisible, UpdateSourceTrigger=PropertyChanged}" />
+		</Border>
+		<Border Background="#222222"
+				Grid.RowSpan="2"
+				BorderThickness="2"
+				Padding="3"
+				BorderBrush="Gainsboro"
+				CornerRadius="10">
+			<Grid>
+				<Grid.RowDefinitions>
+					<RowDefinition />
+					<RowDefinition MaxHeight="35" />
+				</Grid.RowDefinitions>
+
+				<ListView Name="TransactionFilesListView"
+						  ItemsSource="{Binding FilesByDate}"
+						  Background="#222222"
+						  BorderBrush="{x:Null}"
+						  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+						  ItemContainerStyle="{StaticResource ModernListViewItemStyle}"
+						  
+						  SelectedItem="{Binding SelectedFile}">
+					<ListView.Resources>
+						<Style BasedOn="{StaticResource ModernVerticalScrollBar}"
+							   TargetType="{x:Type ScrollBar}">	
+						</Style>
+					</ListView.Resources>
+					
+					<ListView.View>
+						<GridView>
+							<GridView.Columns>
+								<GridViewColumn 
+												DisplayMemberBinding="{Binding Date}"
+												Width="70" />
+								<GridViewColumn 
+												DisplayMemberBinding="{Binding Username}"
+												Width="200" />
+							</GridView.Columns>
+						</GridView>
+					</ListView.View>
+				</ListView>
+				<Button Height="35"
+						Content="Выбрать месяц"
+						VerticalAlignment="Bottom"
+						Grid.RowSpan="2"
+						Command="{Binding OpenFolderExplorer}"
+						Style="{StaticResource D_ButtonStyle}"
+						Visibility="{Binding IsFolderViewOpened, Converter={StaticResource BoolToVisConverterBack}}" />
+		</Grid>
+			</Border>
+		<!--RowSpan 2 скроет окно доп сведений--> 
+		<Border Background="#222222"				
+				BorderThickness="2"
+				Padding="3"
+				
+				Grid.Column="1"
+				BorderBrush="Gainsboro"
+				CornerRadius="10">
+			<ListView Name="TransactionListView"
+					  ItemContainerStyle="{StaticResource ModernListViewItemStyle}"
+					  ItemsSource="{Binding Transactions}"
+					  IsTabStop="{Binding IsResultsReady}"
+					  BorderBrush="{x:Null}"
+					  
+					  SelectedItem="{Binding SelectedTransaction}">
+				<ListView.Resources>
+					<Style BasedOn="{StaticResource ModernVerticalScrollBar}"
+						   TargetType="{x:Type ScrollBar}" />
+				</ListView.Resources>
+				<ListView.Style>
+					<Style TargetType="ListView">
+						<Setter Property="Background"
+								Value="#222222" />
+						<Style.Triggers>
+							<Trigger Property="IsTabStop"
+									 Value="False">
+								<Setter Property="Template">
+									<Setter.Value>
+										<ControlTemplate>
+											<Border Background="#222222">
+												<Button Margin="3, 0, 3 , 0"
+														Template="{StaticResource ellipseLoadingLarge}" />
+											</Border>
+										</ControlTemplate>
+									</Setter.Value>
+								</Setter>
+							</Trigger>
+						</Style.Triggers>
+					</Style>
+				</ListView.Style>
+				<ListView.View>
+					<GridView>
+						<GridView.Columns>
+							<GridViewColumn Header="Время"
+											DisplayMemberBinding="{Binding Time}"
+											Width="70" />
+							<GridViewColumn Header="+"
+											DisplayMemberBinding="{Binding AddedElementsCount}" />
+							<GridViewColumn Header="M"
+											Width="Auto"
+											DisplayMemberBinding="{Binding ModifiedElementsCount}" />
+							<GridViewColumn Header="-"
+											Width="Auto"
+											DisplayMemberBinding="{Binding DeletedElementsCount}" />
+							<GridViewColumn Header="Название"
+										   Width="200"
+										   DisplayMemberBinding="{Binding TransactionName}" />
+							<GridViewColumn Header="Категории"
+											Width="300"
+											DisplayMemberBinding="{Binding Categories}" />
+							<GridViewColumn Header="Активный вид"
+											Width="300"
+											DisplayMemberBinding="{Binding ActiveView}" />
+							<GridViewColumn Header="Модель"
+											Width="300"
+											DisplayMemberBinding="{Binding ModelName}" />
+						</GridView.Columns>
+					</GridView>
+				</ListView.View>
+			</ListView>
+		</Border>
+	</Grid>
+</UserControl>

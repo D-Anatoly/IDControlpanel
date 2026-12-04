@@ -6,7 +6,8 @@
     <Application.Resources>
 		<ResourceDictionary>
 			<ResourceDictionary.MergedDictionaries>
-				
+				<ResourceDictionary Source="/Dictionaries/Dictionary_TextBox.xaml" />
+				<ResourceDictionary Source="/Dictionaries/Dictionary_Button.xaml" />
 				<ResourceDictionary Source="/Dictionaries/MainDictionary.xaml" />
 				<ResourceDictionary Source="/Dictionaries/DictionaryListBox_ScrollBar.xaml"/>
 				<ResourceDictionary Source="/Dictionaries/DictionaryListBox_Input.xaml" />

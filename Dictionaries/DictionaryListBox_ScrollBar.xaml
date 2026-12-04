@@ -134,15 +134,15 @@
 					<ScrollViewer Grid.Row="1"
 								  Focusable="false"
 								  Style="{StaticResource CustomScrollViewerStyle}">
-					<Grid>
+						<Grid>
 						
-						<ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-							<TextBlock.FontSize>14</TextBlock.FontSize>
-							<TextBlock.FontFamily>Bahnschrift</TextBlock.FontFamily>
-							<TextBlock.FontWeight>Light</TextBlock.FontWeight>
-						</ItemsPresenter>
-					</Grid>
-				</ScrollViewer>
+							<ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+								<TextBlock.FontSize>14</TextBlock.FontSize>
+								<TextBlock.FontFamily>Bahnschrift</TextBlock.FontFamily>
+								<TextBlock.FontWeight>Light</TextBlock.FontWeight>
+							</ItemsPresenter>
+						</Grid>
+					</ScrollViewer>
 						
 				</Grid>
 			</Border>

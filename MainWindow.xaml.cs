@@ -1,6 +1,8 @@
 ﻿using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
-using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,7 +16,11 @@ namespace IDCP
 	/// </summary>
 	public partial class MainWindow : Window
 	{
-
+		public event PropertyChangedEventHandler PropertyChanged;
+		protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+		{
+			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+		}
 		public MainWindow()
 		{
 			InitializeComponent();
@@ -27,8 +33,10 @@ namespace IDCP
 
 		private async void OnLogsDecrypted(object sender, LogsDecryptedEventArgs args)
 		{
-			LogBox.ItemsSource = lbEmpty;
-			LogBox.ItemsSource = args.lbItems;
+			var d = (MainViewModel)(this.DataContext);
+			d.LogBoxCollection.Clear();
+			d.LogBoxCollection = new ObservableCollection<LogElement>(args.lbItems);
+			//this.OnPropertyChanged(nameof(LogBoxCollection));
 		}
 
 		public async void RefreshLog()
@@ -36,10 +44,9 @@ namespace IDCP
 			Encoding encoding = Encoding.GetEncoding(1251);
 			string[] input = File.ReadAllLines(Properties.Resources.Main_LogsPath, encoding);
 
-
 			(new Asyncs()).GetLogsAsync(input);
 
-			KnownUsersListBox.ItemsSource = File.ReadAllLines(Properties.Resources.Main_Usernames).ToList().OrderBy(_ => _);
+			//KnownUsersListBox.ItemsSource = File.ReadAllLines(Properties.Resources.Main_Usernames).ToList().OrderBy(_ => _);
 		}
 
 		private void Manage_Click(object sender, RoutedEventArgs e) => ManageControlVisibility<AccessManager>();
@@ -67,31 +74,42 @@ namespace IDCP
 			}
 		}
 
-		bool _isTransactionManagerOpened { get; set; } = false;
-		public bool isTransactionManagerOpened
-		{
-			get => _isTransactionManagerOpened; set
-			{
-				if (_isTransactionManagerOpened)
-				{
-					TransactionLogBorder.Visibility = Visibility.Hidden;
-					TransactionLogBorder.Child = null;
-					_isTransactionManagerOpened = false;
-				}
-				else
-				{
-					Animation_HideUserControl();
-					TransactionsLogManager tlm = new();
-					TransactionLogBorder.Visibility = Visibility.Visible;
-					TransactionLogBorder.Child = tlm;
-					_isTransactionManagerOpened = true;
-
-				}
-			}
-		}
 		private void TransactionLog_Click(object sender, RoutedEventArgs e)
 		{
-			isTransactionManagerOpened = isTransactionManagerOpened == true ? true : false;
+			//isTransactionManagerOpened = !isTransactionManagerOpened;
 		}
+
+		private void FilterClicked(object sender, RoutedEventArgs e)
+		{
+
+			var listBox = sender as ListBox;
+			var selectedObject = listBox.SelectedItem;
+			if (selectedObject is not null)
+			{
+				var eventsFilter = (EventsFilter)selectedObject;
+				eventsFilter.IsShown = !eventsFilter.IsShown;
+
+				listBox.UnselectAll();
+
+				RefreshLog();
+			}
+		}
+
+		private void KnownUsersListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+		{
+			//ListBox lbox = e.Source as ListBox;
+			//var _username = lbox.SelectedItem.ToString();
+			//if (isTransactionManagerOpened)
+			//{
+			//	UserSelected.Invoke(this, new UserSelectedEventArgs() { Username = _username });
+			//}
+			//else
+			//{
+			//	RefreshLog();
+			//	((MainViewModel)(this.DataContext)).SortLogBoxBySelectedUser(_username);
+			//}
+		}
+
+
 	}
 }

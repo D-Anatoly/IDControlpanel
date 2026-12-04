@@ -1,0 +1,136 @@
+﻿<UserControl x:Class="IDCP.TransactionManagerSRD.TransactionDetails"
+		xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+		xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+		xmlns:local="clr-namespace:IDCP.TransactionManagerSRD"
+		mc:Ignorable="d">
+	<UserControl.Resources>
+		<ResourceDictionary>
+			<BitmapImage x:Key="CopyIcon"
+				  UriSource="/Icons/icon_wide_copytext.png" />
+		</ResourceDictionary>
+	</UserControl.Resources>
+	<Grid Background="#222222">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition  Width="150"/>
+			<ColumnDefinition />
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="50"/>
+			<RowDefinition Height="40"/>
+			<RowDefinition Height="40"/>
+			<RowDefinition Height="40"/>
+			<RowDefinition Height="40"/>
+		</Grid.RowDefinitions>
+			<Button Background="Transparent"
+					BorderBrush="Transparent"
+					Grid.Column="1"					
+					Command="{Binding CloseDetailsCommand}">
+				<Button.Template>
+					<ControlTemplate TargetType="Button">
+						<Border Width="25"
+								Height="25"
+							HorizontalAlignment="Right"
+								VerticalAlignment="Top"	
+								CornerRadius="15"
+								Background="#FFFF7F7F"
+								Margin="0,10,10,0">
+									<Polygon Fill="Gainsboro"
+										 Points="10.58, 12, 6.29, 16.29, 7.7, 17.7, 12, 13.41, 16.29, 17.7, 17.7,16.29,13.41,12, 17.7,7.7, 16.29,6.3, 12,10.58, 7.7,6.29, 6.29,7.7"
+										 Height="24" Width="24" />					
+							
+						</Border>
+					<ControlTemplate.Triggers>
+						<Trigger Property="IsMouseOver"
+								 Value="True">
+							<Setter Property="Background"
+									Value="Green" />
+						</Trigger>
+								 
+					</ControlTemplate.Triggers>
+				</ControlTemplate>
+				</Button.Template>
+
+			</Button>
+		<Label x:Name="label" Content="123"  HorizontalAlignment="Center" VerticalAlignment="Center" Grid.ColumnSpan="2" Margin="0, 0, 50, 0"/>
+		<TextBox Margin="2"
+				 x:Name="addedIds_TBox"
+				 Grid.Row="1"
+				 Grid.Column="1"
+				 IsReadOnly="True" />
+		<TextBox x:Name="modifiedIds_TBox"
+				 Grid.Row="2"
+				 Margin="2"
+				 Grid.Column="1"
+				 IsReadOnly="True"/>
+		<TextBox x:Name="deletedIds_TBox"
+				 Margin="2"
+				 Grid.Row="3"
+				 Grid.Column="1"/>
+		<TextBox x:Name="modelPath_TBox"
+				 Margin="2"
+				 Grid.Row="4"
+				 Grid.Column="1"/>
+		<Button x:Name="addedIds_Button"
+				Style="{StaticResource D_ButtonStyle}"
+				Grid.Row="1"
+				Click="AddedIds_Button_Click">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="30"/>
+					<ColumnDefinition />
+				</Grid.ColumnDefinitions>
+				<Image Source="{StaticResource CopyIcon}"/>
+				<TextBlock Text="Добавлены" Grid.Column="1" Style="{StaticResource D_Button_TextBox}"/>
+			</Grid>
+		</Button>
+				<!--Content="{Binding TEXT_DETAILS_ADDED}"-->
+		<Button x:Name="modifiedIds_Button"
+				Style="{StaticResource D_ButtonStyle}"
+				Grid.Row="2"
+				Click="ModifiedIds_Button_Click">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="30" />
+					<ColumnDefinition />
+				</Grid.ColumnDefinitions>
+				<Image Source="{StaticResource CopyIcon}" />
+				<TextBlock Text="Изменены"
+						   Grid.Column="1"
+						   Style="{StaticResource D_Button_TextBox}" />
+			</Grid>
+		</Button>
+		<Button x:Name="deletedIds_Button"
+				Grid.Row="3"
+				Style="{StaticResource D_ButtonStyle}"
+				Click="DeletedIds_Button_Click">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="30" />
+					<ColumnDefinition />
+				</Grid.ColumnDefinitions>
+				<Image Source="{StaticResource CopyIcon}" />
+				<TextBlock Text="Удалены"
+						   Grid.Column="1"
+						   Style="{StaticResource D_Button_TextBox}" />
+			</Grid>
+		</Button>
+		<Button x:Name="modelPath_Button"
+				Padding="5"
+				Style="{StaticResource D_ButtonStyle}"
+				Grid.Row="4"
+				Click="ModelPath_Button_Click">
+			<Grid>
+				<Grid.ColumnDefinitions>
+					<ColumnDefinition Width="30" />
+					<ColumnDefinition />
+				</Grid.ColumnDefinitions>
+				<Image Source="{StaticResource CopyIcon}" />
+				<TextBlock Text="Путь к модели"
+						   Grid.Column="1"
+						   Style="{StaticResource D_Button_TextBox}" />
+			</Grid>
+		</Button>
+	</Grid>
+</UserControl>

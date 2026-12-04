@@ -9,13 +9,11 @@
 		Height="Auto"
 		Width="Auto"
 		WindowState="Maximized"
-		WindowStyle="None"		
+		WindowStyle="None"
 		AllowsTransparency="True"
-		Background="Transparent"
-		>
+		Background="Transparent">
 	<Window.DataContext>
 		<local:MainViewModel />
-		
 	</Window.DataContext>
 	<Grid x:Name="MainGrid"
 		  Background="#E5212121">
@@ -23,7 +21,8 @@
 			<RowDefinition Height="50" />
 			<RowDefinition Height="20" />
 			<RowDefinition Name="MainRow1" />
-			<RowDefinition Name="MainRow200" Height="200" />
+			<RowDefinition Name="MainRow200"
+						   Height="200" />
 			<RowDefinition Height="20" />
 		</Grid.RowDefinitions>
 		<Grid.ColumnDefinitions>
@@ -42,25 +41,41 @@
 				   VerticalAlignment="Center"
 				   IsHitTestVisible="False" />
 		</Border>
-		<ListView Grid.Row="3"  Grid.Column="2" 
-				  Template="{StaticResource ListView_wScrollBar_Template}" Tag="Фильтр событий" 
-				  Margin="10,0"
-				  ItemContainerStyle="{StaticResource ModernListViewItemStyle}"
-				  ItemsSource="{Binding EventsFilterRouted}">
-			<ListView.View>
-				<GridView>
-					<GridView.Columns>
-						<GridViewColumn DisplayMemberBinding="{Binding Title}"/>
-						<GridViewColumn 
-										DisplayMemberBinding="{Binding IsShown}"
-										Width="Auto">
-							<CheckBox />
+		<Grid					  Grid.Row="2"
+								  Grid.Column="2"
+								  Grid.RowSpan="2"
+								  MaxHeight="300" VerticalAlignment="Bottom">
+			<Grid.RowDefinitions>
+				<RowDefinition />
+				<RowDefinition Height="35"/>
+			</Grid.RowDefinitions>
+			<ListView x:Name="ListView_Filters"
+					  Template="{StaticResource ListView_wScrollBar_Template}"
+					  Tag="Фильтр событий"
+					  SelectionChanged="FilterClicked"
+					  Margin="10,0"
+					  ItemContainerStyle="{StaticResource ModernListViewItemStyle}"
+					  ItemsSource="{Binding EventsFilterRouted}">
+				<ListView.View>
+					<GridView>
+						<GridViewColumn DisplayMemberBinding="{Binding Title}" />
+						<GridViewColumn>
+							<GridViewColumn.CellTemplate>
+								<ItemContainerTemplate>
+									<CheckBox IsHitTestVisible="False"
+											  IsChecked="{Binding IsShown, Mode=TwoWay}" />
+								</ItemContainerTemplate>
+							</GridViewColumn.CellTemplate>
 						</GridViewColumn>
-					</GridView.Columns>
-				</GridView>
-			</ListView.View>
-			
-		</ListView>
+					</GridView>
+				</ListView.View>
+			</ListView>
+			<Button Grid.Row="1"
+					Style="{StaticResource D_ButtonStyle}"
+					Content="Обратить выделение"
+					Width="180"
+					Command="{Binding ReverseFiltersCommand}" />
+		</Grid>
 		<ListBox x:Name="LogBox"
 				 BorderBrush="Transparent"
 				 Grid.Column="3"
@@ -70,19 +85,80 @@
 				 FontFamily="Consolas"
 				 Foreground="Gainsboro"
 				 FontSize="14"
-				 VerticalAlignment="Bottom"
+				 VerticalAlignment="Stretch"
 				 SnapsToDevicePixels="True"
 				 Padding="10"
+				 ItemsSource="{Binding LogBoxCollection}"
 				 SelectionMode="Extended"
-				 Template="{StaticResource ListBox_wScrollBar_Template}"
-				 ></ListBox>
+				 Template="{StaticResource ListBox_wScrollBar_Template}">
+			<ListBox.ItemTemplate>
+				<ItemContainerTemplate>
+					<Grid>
+						<Grid.ColumnDefinitions>
+							<ColumnDefinition Width="20" />
+							<ColumnDefinition />
+						</Grid.ColumnDefinitions>
+						<Border Name="border"
+								Background="{StaticResource MainAccentWhite}"
+								Margin="3"
+								CornerRadius="3" />
+						<TextBlock Grid.Column="1"
+								   x:Name="textBlock"
+								   Text="{Binding TextToShow}" />
+					</Grid>
+					<ItemContainerTemplate.Triggers>
+						<DataTrigger Binding="{Binding _category}"
+									 Value="Auth">
+							<Setter TargetName="border"
+									Property="Background"
+									Value="{StaticResource MainHoverBrush}" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding _subcategory}"
+									 Value="MODEL_OPENED">
+							<Setter TargetName="border"
+									Property="Background"
+									Value="{StaticResource MainAccentGreen}" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding _subcategory}"
+									 Value="MODEL_CLOSED">
+							<Setter TargetName="border"
+									Property="Background"
+									Value="#623A3A" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding _category}"
+									 Value="Command">
+							<Setter TargetName="border"
+									Property="Background"
+									Value="RoyalBlue" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding HighlightRed}"
+									 Value="True">
+							<Setter TargetName="textBlock"
+									Property="Background"
+									Value="Red" />
+							<Setter TargetName="textBlock"
+									Property="Foreground"
+									Value="{StaticResource MainBrush}" />
+						</DataTrigger>
+						<DataTrigger Binding="{Binding HighlightYellow}"
+									 Value="True">
+							<Setter TargetName="textBlock"
+									Property="Background"
+									Value="Coral" />
+							<Setter TargetName="textBlock"
+									Property="Foreground"
+									Value="{StaticResource MainBrush}" />
+						</DataTrigger>
+					</ItemContainerTemplate.Triggers>
+				</ItemContainerTemplate>
+			</ListBox.ItemTemplate>
+		</ListBox>
 		<Border x:Name="TransactionLogBorder"
 				Grid.Column="3"
 				Grid.Row="2"
 				Grid.RowSpan="2"
-				
-				Visibility="Hidden">
-			
+				Visibility="{Binding }">
+			<ContentControl Content="{Binding TransactionLogBorderChild}" />
 		</Border>
 		<Button Grid.Column="2"
 				Grid.Row="2"
@@ -106,8 +182,8 @@
 				Content="Запроcить данные"
 				Template="{StaticResource DefaultButton}"
 				VerticalAlignment="Top"
-				Margin="10,120,10,0" 
-				Click="Requests_Click"/>
+				Margin="10,120,10,0"
+				Click="Requests_Click" />
 		<Button Grid.Column="2"
 				Grid.Row="2"
 				Height="35"
@@ -115,13 +191,43 @@
 				Template="{StaticResource DefaultButton}"
 				VerticalAlignment="Top"
 				Margin="10,160,10,0"
+				Command="{Binding OpenOldTransactionCommand}"
 				Click="TransactionLog_Click" />
-		<ListBox x:Name="KnownUsersListBox"
-				 Tag="Пользователи"
-				 Grid.Row="2"
-				 Grid.RowSpan="2"
-				 Grid.Column="1"
-				 Template="{StaticResource ListBox_wScrollBar_Template}" />
+		<Button Grid.Column="2"
+				Grid.Row="2"
+				Height="35"
+				Content="Лог транзакций v2"
+				Template="{StaticResource DefaultButton}"
+				VerticalAlignment="Top"
+				Margin="10,200,10,0"
+				Command="{Binding OpenSRDCommand}" />
+		<Button Grid.Column="2"
+				Grid.Row="2"
+				Height="35"
+				Content="История элемента"
+				Template="{StaticResource DefaultButton}"
+				VerticalAlignment="Top"
+				Margin="10,240,10,0"
+				Command="{Binding OpenElementHistoryCommand}" />
+		<Grid Grid.Row="2"
+			  Grid.RowSpan="2"
+			  Grid.Column="1">
+			<Grid.RowDefinitions>
+				<RowDefinition />
+				<RowDefinition Height="35" />
+			</Grid.RowDefinitions>
+			<ListBox x:Name="KnownUsersListBox"
+					 Tag="Пользователи"
+					 Grid.Row="0"
+					 SelectionChanged="KnownUsersListBox_SelectionChanged"
+					 ItemsSource="{Binding Users}"
+					 SelectedItem="{Binding SelectedUser, Mode=TwoWay}"
+					 Template="{StaticResource ListBox_wScrollBar_Template}" />
+			<Button Grid.Row="1"
+					Style="{StaticResource D_ButtonStyle}"
+					Content="Сбросить выбор"
+					Command="{Binding UsersResetSelection}" />
+		</Grid>
 		<Border Name="exitButtonBorder"
 				Width="25"
 				Height="25"

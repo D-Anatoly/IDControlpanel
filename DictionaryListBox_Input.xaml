@@ -17,6 +17,7 @@
 					Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" />
 			<Setter Property="BorderThickness"
 					Value="1" />
+
 			<Setter Property="KeyboardNavigation.TabNavigation"
 					Value="None" />
 			<Setter Property="HorizontalContentAlignment"

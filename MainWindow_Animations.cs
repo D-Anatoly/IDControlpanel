@@ -8,7 +8,7 @@ namespace IDCP
 	{
 		private async void Animation_ShowUserControl()
 		{
-
+			LogBox.VerticalAlignment = VerticalAlignment.Bottom;
 			FrameworkElement lg = LogBox as FrameworkElement;
 			DoubleAnimation anim = new DoubleAnimation
 			{
@@ -27,6 +27,7 @@ namespace IDCP
 
 		private async void Animation_HideUserControl()
 		{
+
 			FrameworkElement lg = LogBox as FrameworkElement;
 			DoubleAnimation anim = new DoubleAnimation
 			{
@@ -38,7 +39,12 @@ namespace IDCP
 
 			MainHolder.Visibility = Visibility.Hidden;
 			LogBox.BeginAnimation(FrameworkElement.HeightProperty, anim);
+			anim.Completed += LogBoxAnim_Completed;
 		}
 
+		private void LogBoxAnim_Completed(object sender, EventArgs e)
+		{
+			LogBox.VerticalAlignment = VerticalAlignment.Stretch;
+		}
 	}
 }

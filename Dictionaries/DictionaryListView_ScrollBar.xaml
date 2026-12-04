@@ -5,7 +5,7 @@
 					xmlns:local="clr-namespace:IDCP"
 					x:Name="DictionaryListView_ScrollBar"
 					mc:Ignorable="d">
-	<!-- 1. стиль служебных кнопок прокрутки трека (Track) -->
+	<!-- стиль служебных кнопок прокрутки трека -->
 	<Style x:Key="ScrollBarPageButton"
 		   TargetType="{x:Type RepeatButton}">
 		<Setter Property="IsTabStop"
@@ -266,7 +266,10 @@
 						<ItemsPresenter Grid.Row="1" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
 					</Grid>
 				</ScrollViewer>
+				
+				
 			</Grid>
 		</Border>
 	</ControlTemplate>
+
 </ResourceDictionary>

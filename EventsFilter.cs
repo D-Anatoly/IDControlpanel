@@ -1,13 +1,28 @@
 ﻿using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace IDCP
 {
-	public class EventsFilter
+	public class EventsFilter : INotifyPropertyChanged
 	{
 		public string Title { get; private set; }
 		public FiltersEnum Name { get; private set; }
-		public bool IsShown { get; set; } = true;
+		public bool _isShown { get; set; } = true;
+		public bool IsShown
+		{
+			get => _isShown;
+			set
+			{
+				if (_isShown == value)
+					return;
+
+				_isShown = value;
+				OnPropertyChanged();
+			}
+		}
+
 		public static ObservableCollection<EventsFilter> EventsSettings = new ObservableCollection<EventsFilter>()
 		{
 			new EventsFilter(){ Title="Авторизации", Name=FiltersEnum.Auth },
@@ -17,6 +32,15 @@ namespace IDCP
 			new EventsFilter(){ Title="Черный список", Name=FiltersEnum.BlacklistMessage }
 		};
 
+		public event PropertyChangedEventHandler PropertyChanged;
+
+		protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+		{
+			PropertyChanged?.Invoke(
+				this,
+				new PropertyChangedEventArgs(propertyName));
+		}
+
 		public enum FiltersEnum
 		{
 			Auth,
@@ -25,7 +49,13 @@ namespace IDCP
 			CommandUsed,
 			BlacklistMessage
 		}
-
+		public static void ReverseSelection()
+		{
+			foreach (var filter in EventsSettings)
+			{
+				filter.IsShown = !filter.IsShown;
+			}
+		}
 
 		public static bool CheckString(string str)
 		{

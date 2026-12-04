@@ -16,8 +16,11 @@ namespace IDCP
 			DataContext = new TransactionsLogVM();
 
 
+
+
 			//ListBox_ChooseFile.ItemsSource = AllFiles;
 		}
+
 
 
 		private void ListViewTransactions_SelectionChanged(object sender, SelectionChangedEventArgs e)

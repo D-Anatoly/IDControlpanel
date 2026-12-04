@@ -7,18 +7,20 @@
 						 Color="DarkSeaGreen" />
 		<SolidColorBrush x:Key="TextBox.Focus.Border"
 						 Color="DarkSeaGreen" />
-		<Style x:Key="Template_InputWindow"
+		<Style 
 			   TargetType="{x:Type TextBox}">
 			<Setter Property="Background"
 					Value="Transparent" />
-			<Setter Property="BorderBrush"
+		<Setter Property="SelectionBrush"
+				Value="{DynamicResource MainHoverBrush}" />
+		<Setter Property="BorderBrush"
 					Value="{x:Null}" />
 			<Setter Property="Foreground"
 					Value="Gainsboro" />
 			<Setter Property="FontSize"
 					Value="16" />
 			<Setter Property="BorderThickness"
-						Value="1" />
+					Value="1" />
 			<Setter Property="FontFamily"
 					Value="Bahnschrift" />
 			<Setter Property="CaretBrush"
@@ -43,12 +45,14 @@
 						<Border x:Name="border"
 							Background="#FF5C5C5C"
 							BorderBrush="Gainsboro"
+								
 							BorderThickness="2"
 							CornerRadius="8"
 							SnapsToDevicePixels="True">
 							<ScrollViewer x:Name="PART_ContentHost"
 										  Focusable="false"
-										  HorizontalScrollBarVisibility="Hidden"
+									  VerticalAlignment="Center"
+									  HorizontalScrollBarVisibility="Hidden"
 										  VerticalScrollBarVisibility="Hidden" />
 						</Border>
 						<ControlTemplate.Triggers>

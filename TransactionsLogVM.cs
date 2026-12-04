@@ -1,15 +1,35 @@
-﻿using System.Collections.ObjectModel;
+﻿using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace IDCP
 {
-	public class TransactionsLogVM
+	public class TransactionsLogVM : INotifyPropertyChanged
 	{
+		public event PropertyChangedEventHandler PropertyChanged;
+		protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+		{
+			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+		}
 		public ObservableCollection<TransactionLogElement> VisibleLogs { get; set; }
-		private ObservableCollection<TransactionFilesListElement> _allFiles { get; set; }
-		public ObservableCollection<TransactionFilesListElement> AllFiles { get => GetTransactionsFiles(); }
-		private ObservableCollection<TransactionFilesListElement> GetTransactionsFiles()
+		//private ObservableCollection<TransactionFilesListElement> _allFiles { get; set; }
+		public ObservableCollection<TransactionFilesListElement> AllFiles { get; set; }
+
+		public TransactionsLogVM()
+		{
+			//MainWindow.UserSelected += MainWindow_UserSelected;
+			GetTransactionsFiles();
+		}
+
+		//private void MainWindow_UserSelected(object sender, MainWindow.UserSelectedEventArgs e)
+		//{
+		//	GetTransactionsFiles(e.Username);
+		//}
+		private void GetTransactionsFiles(string pattern = null)
 		{
 			var paths = Directory.EnumerateFiles(Properties.Resources.Transactions_FilePath).Reverse();
 			var collection = new ObservableCollection<TransactionFilesListElement>();
@@ -21,7 +41,17 @@ namespace IDCP
 					new TransactionFilesListElement { Date = parts[0], Username = parts[1], Path = _path }
 					);
 			}
-			return collection;
+			collection = new ObservableCollection<TransactionFilesListElement>(collection.OrderBy(_ => System.DateTime.Parse(_.Date)).Reverse());
+			if (pattern is not null)
+			{
+				collection = new ObservableCollection<TransactionFilesListElement>(collection.Where(_ => _.Username.Contains(pattern))
+					.OrderBy(_ => System.DateTime.Parse(_.Date)).Reverse()
+					//.OrderBy(_ => _.Date.Substring(3, 2)).Reverse()
+					//.OrderBy(_ => _.Date.Substring(6, 4))
+					);
+			}
+			AllFiles = collection;
+			OnPropertyChanged(nameof(AllFiles));
 		}
 
 
@@ -29,7 +59,8 @@ namespace IDCP
 		{
 			var collection = new ObservableCollection<TransactionLogElement>();
 
-			var lines = File.ReadAllLines(path).Reverse();
+
+			IEnumerable<string> lines = Enumerable.Reverse(File.ReadAllLines(path));
 			foreach (string line in lines)
 			{
 				string decrypted = Asyncs.Decrypt(line);
@@ -42,7 +73,8 @@ namespace IDCP
 					Categories = parts[2],
 					TransactionName = parts[3],
 					ActiveView = parts[4],
-					ModelName = parts[5]
+					ModelName = parts[5],
+					ModelPath = parts.Count() > 6 ? parts[6] : null
 				});
 			}
 			VisibleLogs = collection;
@@ -64,6 +96,7 @@ namespace IDCP
 			public string TransactionName { get; set; }
 			public string ActiveView { get; set; }
 			public string ModelName { get; set; }
+			public string ModelPath { get; set; }
 		}
 
 	}
